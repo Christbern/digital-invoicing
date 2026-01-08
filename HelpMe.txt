@@ -1,0 +1,16 @@
+Digital invoicing - assignment
+
+How to deploy locally
+
+- Open project directory
+- open terminal in this folder
+- run dir (for Windows user) or pwd (for linux user) to check that you're inside the project
+- run the command "docker compose up" to start all the services 
+- wait until all the services are started
+- At that point, you can only check the backend endpoints because it's the only fonctionnal part.
+  - You can verify and test all of that à that address : http://localhost:8085/swagger-ui/index.html
+  - For database vérification, you can go to : http//localhost:8084 and valid theses identifiers:
+  	Username: root
+  	Password: Password
+  	
+

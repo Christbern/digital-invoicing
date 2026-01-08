@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mariadb
+    restart: always
+    container_name: invoice-db
+    environment:
+      MARIADB_ROOT_PASSWORD: Password
+    ports:
+      - 3308:3306
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8084:8080
+
+  backend:
+    build: ./invoicing/digital-invoicing
+    container_name: invoice-service-container
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://db:3308/digital_invoicing
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Password
+    ports:
+      - "8085:8080"
+
